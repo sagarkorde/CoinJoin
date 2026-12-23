@@ -139,7 +139,7 @@ def fig_model_comparison(agg_csv: Path, out: Path,
     ax.set_yticks(ys)
     ax.set_yticklabels(labels, fontsize=7.5)
     ax.set_xlabel("Test $F_1$ (illicit), mean $\pm$ sd over 20 seeds")
-    ax.set_title("Model comparison, leakage-free features")
+    ax.set_title("Model comparison, leakage-controlled evaluation")
 
     xmax = float((df["f1_mean"] + err).max())
     if reference is not None:

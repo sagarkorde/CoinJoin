@@ -58,7 +58,7 @@ def main() -> None:
             ha="center", fontsize=11.5, weight="bold", color=C_DATA)
     for i, (t, sub) in enumerate([
             ("Elliptic Data Set", "203,769 tx · 49 steps"),
-            ("Author corpus", "5,884,387 tx · 2022–2024"),
+            ("Author corpus", "5,884,387 tx · 2022–2025"),
             ("Block explorers", "per-output values")]):
         x = 6 + i * 23
         ax.text(x + 10, 89.0, t, ha="center", fontsize=9.2, weight="bold",
@@ -116,7 +116,7 @@ def main() -> None:
             ha="center", fontsize=10.5, weight="bold", color=C_VALID)
     for i, (t1, t2) in enumerate([
             ("Published protocol rules applied", "to per-output values"),
-            ("6,209 candidates verified", "4,491 confirmed CoinJoins"),
+            ("5,659 shaped candidates checked", "4,491 confirmed CoinJoins"),
             ("Screening label precision 4.07 %", "at near-total recall")]):
         x = 18 + i * 32
         ax.text(x, 29.9, t1, ha="center", fontsize=7.6, color=C_TEXT)

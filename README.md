@@ -5,7 +5,7 @@
 [![PyG](https://img.shields.io/badge/PyTorch_Geometric-2.7-orange.svg)](https://pyg.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Code and machine-readable results for a study of graph machine learning in
+Code for a study of graph machine learning in
 Bitcoin forensics. The study builds MixTrace, a framework of three
 independently evaluated modules (structural CoinJoin screening, post-mix
 spending linkage with a multi-dimensional Chamfer distance, and illicit
@@ -22,13 +22,13 @@ against its commit in [`research/EXPERIMENT_LOG.md`](research/EXPERIMENT_LOG.md)
 | Finding | Experiment |
 |---|---|
 | A shortest-path-to-illicit graph feature restates the label: it is 0 for all 4,545 illicit nodes and no licit node, and drives test F1, PR-AUC and MCC to at least 0.999 under two learners | E01, E02 |
-| No leakage-free variant exists: the Elliptic edge set has no cross-time-step edges | E01 |
+| No leakage-free variant of that feature exists: the Elliptic edge set has no cross-time-step edges | E01 |
 | The CoinJoin screening label is exactly `input_count >= 4 AND output_count >= 4`, and the remaining columns reconstruct both counts | E06, E08b |
 | All six script-type flags are identically False; the corpus is 24.10 % Taproot by output | E07 |
 | Elliptic performance is bimodal: mean F1 0.858 up to time step 42, 0.028 afterwards | E04 |
 | Retraining, not threshold recalibration, recovers part of the post-shock loss | E19 |
 | Protocol rules applied to block-explorer data confirm 4,491 CoinJoin transactions; the screening label's precision is 4.07 % | E14b |
-| Whirlpool detection recovers a serialisation template; WabiSabi detection reaches MCC 0.935 with size, value and count features withheld | E15, E17, E20 |
+| Whirlpool detection recovers a serialisation template. WabiSabi detection reaches MCC 0.935 with size, value and count features withheld, but 0.632 once transaction version is withheld too | E15, E17, E20, E21 |
 | The frozen graph representation helps the GAT arm, but an untrained encoder helps equally | E05, E18 |
 
 ## Repository layout
@@ -36,20 +36,21 @@ against its commit in [`research/EXPERIMENT_LOG.md`](research/EXPERIMENT_LOG.md)
 ```
 research/                   audit pipeline (the code behind every reported result)
   src/                      configuration, data loading, models, metrics, figures
-  experiments/              E01-E20, one script per experiment
-  results/                  machine-readable outputs (CSV, JSON, NPY)
-  figures/                  figures generated from those outputs
+  experiments/              E01-E21, one script per experiment
   EXPERIMENT_LOG.md         experiment -> change -> configuration -> result -> commit
   README.md                 environment, data placement and reproduction steps
   build_zenodo_bundle.py    assembles the Zenodo deposit from results/
 Paper/Implementation/       the initial MixTrace pipeline whose evaluation is audited
   01_ ... 14_*.py           original fourteen-step pipeline
-  results/                  its original outputs, kept so the audit can be reproduced
 ```
 
-`Paper/Implementation/` is kept unchanged as the object of the audit. Its
-outputs were computed with the label-derived features that E01 shows to be
-leaked; they are not results of the study.
+This repository holds code only. Running the scripts writes outputs to
+`research/results/` and `research/figures/`, which git ignores. The published
+outputs of E01-E20 are in the Zenodo record listed below.
+
+`Paper/Implementation/` is kept unchanged as the object of the audit. It uses
+the label-derived features that E01 shows to be leaked, so what it produces is
+not a result of the study.
 
 ## Data
 
@@ -70,7 +71,7 @@ Place the data under `Paper/Datasets/` as described in
 pip install -r Paper/Implementation/requirements.txt
 python research/experiments/exp01_leakage_audit.py
 python research/experiments/exp02_feature_ablation.py
-# ... E03-E20 in the order given in research/README.md
+# ... E03-E21 in the order given in research/README.md
 ```
 
 The block-explorer experiments (E14, E14b) need not be re-run: the deposited

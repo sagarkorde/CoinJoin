@@ -15,7 +15,7 @@ overwrites it.
 | All six script-type flags are identically False; the corpus is in fact 24.1 % P2TR by output | `exp07_script_types.py` |
 | Performance is bimodal: mean F1 0.858 on steps 35-42, 0.028 on steps 43-49 | `exp04_temporal_drift.py` |
 | 4,491 CoinJoin transactions confirmed from blockchain data; screening-label precision 4.07 % | `exp14b_verify_all.py` |
-| Whirlpool detection rests on serialised size alone; WabiSabi detection does not | `exp17_strict_regime_audit.py`, `exp20_table12_determinism.py` |
+| Whirlpool detection rests on serialised size alone; WabiSabi detection rests largely on transaction version | `exp17_strict_regime_audit.py`, `exp20_table12_determinism.py`, `exp21_table13_and_version_ablation.py` |
 | An untrained frozen encoder helps as much as the pre-trained one | `exp18_representation_controls.py` |
 | Retraining, not rethresholding, recovers part of the post-shock loss | `exp19_rolling_origin.py` |
 
@@ -118,9 +118,10 @@ research/
     exp18_representation_controls.py  controls on the frozen representation
     exp19_rolling_origin.py           rolling-origin evaluation, drift remedy
     exp20_table12_determinism.py      split determinism, size fingerprint
+    exp21_table13_and_version_ablation.py  bootstrap on the E20 split, version ablation
     make_fig_architecture.py          framework figure, generated from code
-  results/    machine-readable outputs (CSV / JSON / NPY)
-  figures/    figures
+  results/    written by the scripts; not tracked in git
+  figures/    written by the scripts; not tracked in git
   EXPERIMENT_LOG.md   experiment ID -> change -> config -> result -> commit
 ```
 
@@ -151,12 +152,17 @@ python research/experiments/exp17_strict_regime_audit.py    # needs E14b
 python research/experiments/exp18_representation_controls.py  # GPU
 python research/experiments/exp19_rolling_origin.py         # GPU
 python research/experiments/exp20_table12_determinism.py    # needs E14b
+python research/experiments/exp21_table13_and_version_ablation.py  # needs E14b
 ```
 
 `exp11_compute_cost.py` refuses to start if another process holds the GPU,
 since contention invalidates its timings.
 
 `exp05_gnn_main.py --seeds 42` runs a single-seed smoke test in a few minutes.
+
+Scripts marked "needs" read an earlier output from `research/results/`. Run the
+earlier script first, or copy its output there from `experiment_outputs.zip` in
+the Zenodo record.
 
 ## Traceability
 

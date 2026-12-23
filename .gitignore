@@ -2,8 +2,8 @@
 Datasets/
 Paper/Datasets/
 
-# ── Only code and results are published ─────────────────────────────────────
-# Everything under Paper/ except the initial pipeline's code and results.
+# ── Only code is published ──────────────────────────────────────────────────
+# Everything under Paper/ except the initial pipeline's code.
 /Paper/*
 !/Paper/Implementation/
 # Documents of any kind: drafts, reports, forms, correspondence.
@@ -26,11 +26,13 @@ Paper/Implementation/data/
 Paper/Implementation/models/
 Paper/Implementation/figures/
 Paper/Implementation/logs/
-!Paper/Implementation/results/.gitkeep
+Paper/Implementation/results/
+Paper/Implementation/results_multiseed/
 /Implementation/
 research/cache/
-research/results/*.parquet
-research/results/e14_verified/
+research/results/
+research/figures/
+research/logs*.txt
 
 # ── Python ───────────────────────────────────────────────────────────────────
 __pycache__/
