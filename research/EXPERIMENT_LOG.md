@@ -47,6 +47,7 @@ train = steps 1–34, validation = 35–41, test = 42–49.
 | E18 | Representation controls for the frozen branch | Elliptic, 165 features | Inductive regime; parameter-matched, Gaussian-noise, row-permuted and untrained-encoder arms; 20 seeds | **Gain is structural, not learned.** Fused 0.5282 F1; untrained encoder 0.5232 (p = 0.51); permuted 0.4626, noise 0.4417, matched capacity 0.4467 (all p < 0.001). | `19a0b95` |
 | E19 | Rolling-origin evaluation and the drift remedy | Elliptic, 165 features | Graph rebuilt at each origin 42-49; frozen vs recalibrated vs retrained; 5 seeds | **Retrain, do not rethreshold.** Post-shutdown F1: frozen 0.0755, recalibrated 0.0857 (p = 0.69), retrained 0.1611 (p = 0.032). Strict prospectivity costs nothing at step 42 (0.7921 vs 0.7825). | `19a0b95` |
 | E20 | Determinism of the E15 split construction | E14b labels + author corpus | Five interpreter hash seeds; sorted identifiers and stable sort | **Random Forest rows depended on the hash seed** (MCC 0.8583-0.8704). Deterministic construction: Whirlpool strict RF MCC 0.8685; every HGB, LR and rule figure unchanged. Whirlpool rounds take 12 distinct virtual sizes. | `003af0c` |
+| E21 | Detection bootstrap on the E20 split; transaction-version ablation | E14b labels; features rebuilt from the raw explorer responses | E16 bootstrap on E20 splits; WabiSabi strict regime without size, then also without `version`; 5 seeds | **Replaces E16 for the bootstrap table and corrects E17.** Whirlpool strict RF MCC 0.8685 [0.8136, 0.9162]; HGB 0.9559 [0.9232, 0.9831]. WabiSabi HGB falls from 0.9348 to 0.6317 without `version`. | `7c62ae9` |
 
 ---
 
@@ -1173,3 +1174,41 @@ reported figure depend on something other than the data. It is disclosed in
 the paper rather than corrected silently, and the diagnostic generalises:
 any evaluation that derives a split from a sort on a column with ties should
 fix the pre-sort order and use a stable sort.
+
+---
+
+## E21 — Bootstrap on the deterministic split, and what carries the WabiSabi result
+
+**Commit** `7c62ae9`
+
+**Bootstrap.** E16 used a split that was not deterministic, so its Random
+Forest figure (0.8595) disagreed with E20 (0.8685). E21 repeats E16's bootstrap
+on E20's split. E21 replaces E16 as the source of the bootstrap table.
+
+| Detector | MCC | 95 % CI | Difference from rule | 95 % CI |
+|---|---|---|---|---|
+| Rule baseline | 0.5823 | [0.5004, 0.6573] | reference | n/a |
+| HGB | 0.9559 | [0.9232, 0.9831] | +0.3736 | [+0.2959, +0.4567] |
+| Random Forest | 0.8685 | [0.8136, 0.9162] | +0.2886 | [+0.2041, +0.3787] |
+
+MCC and its interval are means over five seeds; the paired difference is for
+seed 42.
+
+**Version ablation, WabiSabi.** MCC, mean over five seeds.
+
+| Regime | HGB | RF | LogReg |
+|---|---|---|---|
+| Strict, size withheld | 0.9348 | 0.9322 | 0.9638 |
+| Size and version withheld | 0.6317 | 0.5783 | 0.4299 |
+| Version only | 0.8449 | 0.8449 | 0.8449 |
+
+Transaction version is 1 in 651 of 652 confirmed rounds and in 102 of 870
+look-alikes. `address_reuse` and `has_op_return` are constant in this group.
+E17's statement that WabiSabi detection is not template recognition is
+therefore withdrawn: most of the result is a serialisation fingerprint.
+
+**How it was run.** On the 5,659 candidates, with features rebuilt from the
+deposited explorer responses rather than read from the full corpus. The rebuilt
+features reproduce E20's published per-seed results exactly for the Whirlpool
+strict regime (HGB and Random Forest, all five seeds). A run on the full corpus
+is still to be recorded.
