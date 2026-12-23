@@ -46,7 +46,7 @@ Paper/Implementation/       the initial MixTrace pipeline whose evaluation is au
 
 This repository holds code only. Running the scripts writes outputs to
 `research/results/` and `research/figures/`, which git ignores. The published
-outputs of E01-E20 are in the Zenodo record listed below.
+outputs of E01-E21 are in the Zenodo record listed below.
 
 `Paper/Implementation/` is kept unchanged as the object of the audit. It uses
 the label-derived features that E01 shows to be leaked, so what it produces is
@@ -60,7 +60,7 @@ No dataset is redistributed here.
 |---|---|
 | Elliptic Data Set | [Kaggle](https://www.kaggle.com/datasets/ellipticco/elliptic-data-set), under its own terms |
 | Author-curated corpus, 5,884,387 transactions | IEEE DataPort, <https://doi.org/10.21227/bxmt-mn56> |
-| CoinJoin verification records and experiment outputs | Zenodo, <https://doi.org/10.5281/zenodo.24551653> |
+| CoinJoin verification records and experiment outputs | Zenodo, <https://doi.org/10.5281/zenodo.25551233> |
 
 Place the data under `Paper/Datasets/` as described in
 [`research/README.md`](research/README.md).
